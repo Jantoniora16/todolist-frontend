@@ -1,7 +1,7 @@
-// ATENCIÓN: Conectamos a tu Spring Boot (puerto 8080), no al server.js falso.
-const API_URL = "http://localhost:8080/task"; 
+// URL de la API REST en producción (Render)
+const API_URL = "https://todolist-backend-ramosacevedo.onrender.com/task"; 
 
-// Usamos el usuario alumno de tu import.sql de Spring Boot
+// Credenciales del usuario inyectado en producción
 const USUARIO = "profe";
 const PASSWORD = "1234";
 
@@ -40,7 +40,7 @@ async function cargarTareas() {
         renderizarTareas(tareas);
     } catch (error) {
         console.error("Error:", error);
-        alert("No se pudo conectar con el servidor Spring Boot. Comprueba que está encendido.");
+        alert("No se pudo conectar con el servidor en la nube. Comprueba tu conexión a Internet.");
     }
 }
 
@@ -51,7 +51,7 @@ async function crearTarea(evento) {
     const nuevaTarea = {
         title: document.getElementById("titulo").value,
         description: document.getElementById("descripcion").value,
-        deadline: document.getElementById("fecha-limite").value, // Spring Boot espera formato datetime
+        deadline: document.getElementById("fecha-limite").value, // Formato datetime
         priority: document.getElementById("prioridad").value
     };
 
