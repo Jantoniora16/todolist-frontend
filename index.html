@@ -2,72 +2,71 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- ¡ESTA ETIQUETA ES LA CLAVE PARA QUE FUNCIONE EN MÓVILES! -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List | Panel de Control</title>
+    <title>ToDo List API</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Iconos FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <header class="app-header">
-        <div class="logo">
-            <i class="fa-solid fa-check-double"></i>
-            <h1>TaskMaster</h1>
-        </div>
+    <!-- BARRA SUPERIOR (Oculta por defecto) -->
+    <header id="app-header" class="header" style="display: none;">
+        <h1><i class="fa-solid fa-list-check"></i> ToDo List API</h1>
         <div class="user-info">
-            <i class="fa-solid fa-user-circle"></i>
-            <span id="user-display">Usuario: alumno</span>
+            <span id="nombre-usuario"></span>
+            <button id="btn-logout" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
         </div>
     </header>
 
-    <main class="dashboard">
-        <section class="task-form-section">
-            <h2>Crear Nueva Tarea</h2>
-            <form id="task-form">
-                <div class="form-group">
-                    <label for="titulo">Título de la tarea *</label>
-                    <input type="text" id="titulo" placeholder="Ej: Entregar proyecto DWEC" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="descripcion">Descripción</label>
-                    <textarea id="descripcion" rows="3" placeholder="Detalles de la tarea..."></textarea>
-                </div>
+    <!-- PANTALLA DE LOGIN -->
+    <section id="login-section" class="login-container">
+        <div class="login-box">
+            <h2>Bienvenido</h2>
+            <p class="login-subtitle">Inicia sesión para gestionar tus tareas</p>
+            <form id="login-form">
+                <input type="text" id="login-user" placeholder="Usuario (ej: profe)" required>
+                <input type="password" id="login-pass" placeholder="Contraseña (ej: 1234)" required>
+                <button type="submit" class="btn-primario">Entrar al panel</button>
+            </form>
+            <p id="login-error" class="error-msg" style="display: none;">Credenciales incorrectas.</p>
+        </div>
+    </section>
 
-                <div class="form-row">
-                    <div class="form-group half">
-                        <label for="fecha-limite">Fecha y Hora Límite *</label>
-                        <input type="datetime-local" id="fecha-limite" required>
-                    </div>
-                    <div class="form-group half">
-                        <label for="prioridad">Prioridad</label>
-                        <select id="prioridad">
-                            <option value="BAJA">Baja</option>
-                            <option value="MEDIA" selected>Media</option>
-                            <option value="ALTA">Alta</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="submit" id="btn-crear" class="btn-primary">
-                    <i class="fa-solid fa-plus"></i> Añadir Tarea
-                </button>
+    <!-- APLICACIÓN PRINCIPAL (Oculta por defecto) -->
+    <main id="app-principal" class="app-container" style="display: none;">
+        
+        <!-- FORMULARIO DE CREAR TAREAS -->
+        <section class="form-section">
+            <h3>Añadir nueva tarea</h3>
+            <form id="task-form" class="responsive-form">
+                <input type="text" id="titulo" placeholder="Título de la tarea" required>
+                <input type="text" id="descripcion" placeholder="Descripción (opcional)">
+                <input type="datetime-local" id="fecha-limite" required>
+                <select id="prioridad">
+                    <option value="BAJA">Prioridad Baja</option>
+                    <option value="MEDIA">Prioridad Media</option>
+                    <option value="ALTA">Prioridad Alta</option>
+                </select>
+                <button type="submit" class="btn-primario"><i class="fa-solid fa-plus"></i> Añadir</button>
             </form>
         </section>
 
-        <section class="task-list-section">
-            <div class="list-header">
-                <h2>Mis Tareas</h2>
-                <button id="btn-recargar" class="btn-secondary">
-                    <i class="fa-solid fa-rotate-right"></i> Recargar
-                </button>
+        <!-- PANEL DE TAREAS -->
+        <section class="tasks-section">
+            <div class="tasks-header">
+                <h2>Mis Tareas Pendientes</h2>
+                <button id="btn-recargar" class="btn-secundario"><i class="fa-solid fa-rotate-right"></i> Recargar</button>
             </div>
-            
-            <div id="lista-tareas" class="task-grid">
-                </div>
+            <div id="lista-tareas" class="tasks-grid">
+                <!-- Las tareas se inyectarán aquí desde JavaScript -->
+            </div>
         </section>
+        
     </main>
 
+    <!-- Script de JavaScript -->
     <script src="app.js"></script>
 </body>
 </html>
